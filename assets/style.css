@@ -1,0 +1,366 @@
+/* --- Global Reset & Variables --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #0b2545;
+    --primary-hover: #134074;
+    --accent-color: #eef4f8;
+    --text-dark: #1d2d44;
+    --text-muted: #666;
+    --border-color: #ccc;
+    --white: #ffffff;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Navigation Header (index.php) --- */
+.gov-header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 15px 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.gov-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gov-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.gov-emblem {
+    height: 50px;
+    object-fit: contain;
+}
+
+.gov-title-block h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.gov-title-block .tagline {
+    font-size: 0.85rem;
+    color: #f0a500;
+    margin-top: 2px;
+}
+
+.gov-nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.gov-nav a:hover {
+    color: #f0a500;
+}
+
+/* --- Hero Section (index.php) --- */
+.hero-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(238,244,248,0.9) 100%);
+    position: relative;
+}
+
+/* --- Hero Background --- */
+.hero-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: url('/assets/logo.png') no-repeat center/contain;
+    opacity: 0.04;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+}
+
+.hero-content h2 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.hero-quote {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* --- Forms Container (login.php & register.php) --- */
+.login-container {
+    background: var(--white);
+    max-width: 480px;
+    width: 90%;
+    margin: 60px auto;
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid var(--primary-color);
+}
+
+.login-container h1 {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.login-container p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* --- Form Fields & Labels --- */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    text-align: left;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: #fafafa;
+    transition: all 0.2s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.1);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* --- Tab Selectors (Civilian vs Police Login) --- */
+.login-toggle-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+.login-toggle-container .btn-toggle {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.login-toggle-container .btn-toggle.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.login-toggle-container .btn-toggle:not(.active):hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+}
+
+/* --- Buttons Layout --- */
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* Submission/action layout within containers */
+form .btn-primary {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+form .btn-secondary-link {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+form .btn-secondary-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Alerts --- */
+.alert {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid #f5c6cb;
+}
+
+/* --- Footer --- */
+.gov-footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 0.85rem;
+    border-top: 3px solid #f0a500;
+}
+/* --- Updated Body Reset with explicit layering --- */
+body {
+    background-color: #f4f6f9;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    /* This ensures children respect the z-index stacking framework correctly */
+    z-index: 1; 
+}
+
+/* --- The Transparent Watermark Engine --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;        /* Slightly larger to stand out cleanly */
+    height: 500px;
+    
+    /* FIX 1: Relative fallback path structure in case root pathing breaks */
+    background-image: url('../assets/logo.png'); 
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    
+    /* FIX 2: Increased opacity slightly to 7% so it is visible but remains highly readable */
+    opacity: 0.07;     
+    
+    pointer-events: none; /* Let users click fields straight through it */
+    z-index: -1;          /* Explicit negative layer stays absolutely behind everything */
+}
+
+/* --- FIX 3: Force parent containers to have transparent backdrops --- */
+.hero-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    /* Removed the previous hard gradient overlay that masked the background image */
+    background: transparent; 
+    position: relative;
+}
+
+/* Remove or clear out any conflicting old standalone .hero-bg styles */
+.hero-bg {
+    display: none; 
+}
+
+/* Ensure form container panels allow the watermark silhouette to look seamless */
+.login-container, .dashboard-layout {
+    /* Using semi-transparent white backdrop (93%) so the wheel shows subtly through the box */
+    background: rgba(255, 255, 255, 0.93) !important; 
+    max-width: 480px;
+    width: 90%;
+    margin: 60px auto;
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid var(--primary-color);
+    position: relative;
+    z-index: 2;
+}
