@@ -35,7 +35,6 @@ $invId = nextId($conn,"investigation","Inv_ID",400);
 $evidenceId = nextId($conn,"evidence","Evidence_ID",500);
 $fileId = nextId($conn,"files","File_ID",600);
 
-/* Simple assignment */
 $station=$conn->query("SELECT Station_ID FROM police_station ORDER BY Station_ID LIMIT 1")->fetch_assoc();
 $officer=$conn->query("SELECT Officer_ID FROM police_officer ORDER BY Officer_ID LIMIT 1")->fetch_assoc();
 
