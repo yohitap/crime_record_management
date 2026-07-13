@@ -73,7 +73,7 @@ body {
     color: #f0a500;
 }
 
-/* --- Hero Section (index.php) --- */
+
 .hero-section {
     flex: 1;
     display: flex;
@@ -85,7 +85,7 @@ body {
     position: relative;
 }
 
-/* --- Hero Background --- */
+
 .hero-bg {
     position: absolute;
     top: 50%;
@@ -125,7 +125,7 @@ body {
     gap: 15px;
 }
 
-/* --- Forms Container (login.php & register.php) --- */
+
 .login-container {
     background: var(--white);
     max-width: 480px;
@@ -151,7 +151,7 @@ body {
     margin-bottom: 25px;
 }
 
-/* --- Form Fields & Labels --- */
+
 form {
     display: flex;
     flex-direction: column;
@@ -190,7 +190,7 @@ textarea {
     resize: vertical;
 }
 
-/* --- Tab Selectors (Civilian vs Police Login) --- */
+
 .login-toggle-container {
     display: flex;
     gap: 10px;
@@ -221,7 +221,6 @@ textarea {
     color: var(--primary-color);
 }
 
-/* --- Buttons Layout --- */
 .btn {
     display: inline-block;
     padding: 11px 20px;
@@ -255,7 +254,6 @@ textarea {
     color: var(--white);
 }
 
-/* Submission/action layout within containers */
 form .btn-primary {
     width: 100%;
     margin-bottom: 15px;
@@ -273,7 +271,6 @@ form .btn-secondary-link:hover {
     text-decoration: underline;
 }
 
-/* --- Alerts --- */
 .alert {
     background-color: #f8d7da;
     color: #721c24;
@@ -285,7 +282,6 @@ form .btn-secondary-link:hover {
     border: 1px solid #f5c6cb;
 }
 
-/* --- Footer --- */
 .gov-footer {
     background-color: var(--primary-color);
     color: var(--white);
@@ -294,7 +290,7 @@ form .btn-secondary-link:hover {
     font-size: 0.85rem;
     border-top: 3px solid #f0a500;
 }
-/* --- Updated Body Reset with explicit layering --- */
+
 body {
     background-color: #f4f6f9;
     color: var(--text-dark);
@@ -302,34 +298,29 @@ body {
     flex-direction: column;
     min-height: 100vh;
     position: relative;
-    /* This ensures children respect the z-index stacking framework correctly */
     z-index: 1; 
 }
 
-/* --- The Transparent Watermark Engine --- */
 body::before {
     content: "";
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 500px;        /* Slightly larger to stand out cleanly */
+    width: 500px;        
     height: 500px;
     
-    /* FIX 1: Relative fallback path structure in case root pathing breaks */
     background-image: url('../assets/logo.png'); 
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
     
-    /* FIX 2: Increased opacity slightly to 7% so it is visible but remains highly readable */
     opacity: 0.07;     
     
-    pointer-events: none; /* Let users click fields straight through it */
-    z-index: -1;          /* Explicit negative layer stays absolutely behind everything */
+    pointer-events: none; 
+    z-index: -1;          
 }
 
-/* --- FIX 3: Force parent containers to have transparent backdrops --- */
 .hero-section {
     flex: 1;
     display: flex;
@@ -337,19 +328,15 @@ body::before {
     align-items: center;
     text-align: center;
     padding: 40px 20px;
-    /* Removed the previous hard gradient overlay that masked the background image */
     background: transparent; 
     position: relative;
 }
 
-/* Remove or clear out any conflicting old standalone .hero-bg styles */
 .hero-bg {
     display: none; 
 }
 
-/* Ensure form container panels allow the watermark silhouette to look seamless */
 .login-container, .dashboard-layout {
-    /* Using semi-transparent white backdrop (93%) so the wheel shows subtly through the box */
     background: rgba(255, 255, 255, 0.93) !important; 
     max-width: 480px;
     width: 90%;
